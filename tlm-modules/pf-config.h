@@ -105,7 +105,7 @@ public:
 		// hardwired to '0' as according to PCI Express Base
 		// specification.
 		//
-		PCIExpressCapSize = PCI_CAP_EXP_ENDPOINT_SIZEOF_V2 + 0x8,
+		PCIExpressCapSize = PCI_CAP_EXP_ENDPOINT_SIZEOF_V2 + 0xA,
 	};
 
 	PCIExpressCapability():
