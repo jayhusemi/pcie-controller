@@ -244,6 +244,7 @@ public:
 	{
 		if (m_pciCapTail == 0) {
 			m_pciCapTail = PCI_CONFIG_SIZE - cap_size;
+			assert((m_pciCapTail & 0x3) == 0);  // Dword aligned.
 			SetNextCapPtr(m_pciCapTail);
 			//
 			// Hardwire status 'Capabilities List' to 1
@@ -253,6 +254,7 @@ public:
 			uint32_t nextCapPtr = m_pciCapTail + 1;
 
 			m_pciCapTail -= cap_size;
+			assert((m_pciCapTail & 0x3) == 0);  // Dword aligned.
 			m_config[nextCapPtr] = m_pciCapTail;
 		}
 		memcpy(reinterpret_cast<void*>(&m_config[m_pciCapTail]),
